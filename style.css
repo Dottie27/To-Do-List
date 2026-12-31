@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Carter+One&display=swap');
+
+/* Reset default margin and padding for all elements */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles */
+body {
+    font-family: "Carter One", Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background:url('images/background-image.jpg') no-repeat center center/cover;
+
+}
+/* mobile responsive styles */
+#task-list li .task-text {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 16px 12px;
+    }
+
+    .todo-app {
+        padding: 1.35rem;
+        gap: 20px;
+        border-radius: 16px;
+    }
+
+    .todo-app h1 {
+        font-size: 1.65rem;
+    }
+
+    .stat-container {
+        padding: 12px 14px;
+        gap: 12px;
+    }
+
+    #numbers {
+        width: 54px;
+        height: 54px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Container styles */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+}
+
+/* Todo app styles */
+.todo-app {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 30px;
+    color: #ffff;
+    background: rgba(36, 4, 34, 0.735);
+    border-radius: 20px;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.5);
+    border: 3px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Heading styles */
+.todo-app h1 {
+    font-size: 2rem;
+}
+
+/* Input area styles */
+.input-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 10px 17px;
+    font-size: 1.1rem;
+    border: none;
+    outline: none;
+    border-radius: 22px;
+    background: rgba(97, 2, 87, 0.826);
+    color: #f1ecec; /* dark text while typing */
+}
+
+.input-area input::placeholder {
+    color: rgb(250, 249, 249); /* visible muted placeholder */
+}
+
+.input-area button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    padding:8px;
+    border-radius:50%;
+    color:#ffff;
+    font-size: 1.1rem;
+    background: rgba(97, 2, 87, 0.806);
+    border:2px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+}
+
+.input-area button:hover {
+    background: rgba(240, 5, 216, 0.9);
+}
+
+/* Todos container styles */
+.todos-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* Stat container styles */
+.stat-container {
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+.details {
+    flex: 1;
+    min-width: 0;
+}
+
+.stats-number {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: rgba(97, 2, 87, 0.806);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    font-weight: bold;
+    border-radius: 50%;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+#progressbar {
+    width: 100%;
+    height: 8px;
+    background: rgba(97, 2, 87, 0.806);
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: rgba(240, 5, 216, 0.9);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+
+/* Task list styles */
+#task-list {
+    width: 100%;
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#task-list li {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(97, 2, 87, 0.826);
+    padding: 8px 12px;
+    border-radius: 30px;
+}
+
+#task-list li .task-checkbox {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#task-list li .task-text {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+}
+
+#task-list li.completed .task-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+#task-list li .task-checkbox:checked {
+    background: rgba(240, 5, 216, 0.9);
+    border-color: rgba(240, 5, 216, 0.9);
+    transform: scale(1.1);
+}
+
+#task-list li .task-checkbox:checked::before {
+    content: '\2713';
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.task-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-right: 0;
+}
+
+.task-buttons button {
+    background: rgba(252, 79, 252, 0.516);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    color: #fff;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.task-buttons button:hover {
+    transform: scale(1.2);
+}
+
+.task-buttons .edit-task-btn{
+    background: #05b8b8;
+} 
+
+.task-buttons .delete-task-btn{
+    background: #03a956;
+}
+
+.task-buttons .edit-task-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+}
